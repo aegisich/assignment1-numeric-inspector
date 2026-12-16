@@ -1,4 +1,4 @@
-; first.asm
+; numeric_inspector.asm
 %include "io64.inc"
 
 section .data
@@ -21,6 +21,13 @@ section .bss
     stored_first resq 1
     stored_second resq 1
     
+    addition resq 1
+    subtraction resq 1
+    multiplication resq 1
+    quotient resq 1
+    remainder resq 1
+    signed_operation resq 1
+    
 section .text
     global main
 main:
@@ -33,13 +40,33 @@ main:
     mov rsi,[first_number]
     mov rdi,[second_number]
     
+    
     mov [stored_byte], rax
     mov [stored_word], rbx
     mov [stored_dword], rcx
     mov [stored_qword], rdx
     mov [stored_first], rsi
     mov [stored_second], rdi
-    
-    PRINT_DEC 8,[stored_dword]
+   
+   
+    add rsi,rdi
+    mov [addition],rsi
+    sub rsi,rdi
+    sub rsi,rdi
+    mov [subtraction],rsi
+    add rsi,rdi
+    imul rsi,rdi
+    mov [multiplication],rsi
+    mov rsi,[stored_first]
+    mov rax,rsi
+    mov rcx,rdi
+    xor rdx,rdx
+    div rcx
+    mov [quotient],rax
+    mov [remainder],rdx
+    mov rsi,[signed_number]
+    add rdi,rsi
+    mov [signed_operation],rdi
+    PRINT_DEC 8,[signed_operation]
     xor rax, rax
     ret
